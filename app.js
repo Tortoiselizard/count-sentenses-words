@@ -183,6 +183,20 @@ function procesarArchivos() {
     } else {
         console.log("🎉 ¡Enhorabuena! Todos los significados están aplicados correctamente.");
     }
+
+    const archivoSalida = 'wordsMissing.txt'
+
+    const streamWords = fs.createWriteStream(archivoSalida)
+
+    noUsadas.map(({ raw }) => {
+        const [english, spanish] = raw.split(':')
+        streamWords.write(`${english}: ${spanish}\n`);
+    })
+
+    streamWords.end()
+    streamWords.on('finish', () => {
+        console.log(`Proceso completado. Se ha creado el archivo "${archivoSalida}" con el formato solicitado.`)
+    })
 }
 
 procesarArchivos();
